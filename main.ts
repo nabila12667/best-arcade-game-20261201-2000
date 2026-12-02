@@ -1,6 +1,7 @@
 // NOVA STRIKE — a neon vertical-scrolling space shooter.
 // main.ts: run with `node main.ts` (Node 22, no dependencies, node: builtins only).
-// It writes the complete self-contained game to out/index.html.
+// It writes the complete self-contained game to $MAKEFUN_OUTPUT_DIR/index.html
+// (or out/index.html when MAKEFUN_OUTPUT_DIR is unset).
 // Deterministic: same input -> byte-identical output, every run.
 
 import { mkdirSync, writeFileSync } from "node:fs";
@@ -8,7 +9,7 @@ import { dirname, join } from "node:path";
 import { fileURLToPath } from "node:url";
 
 const ROOT = dirname(fileURLToPath(import.meta.url));
-const OUT_DIR = join(ROOT, "out");
+const OUT_DIR = process.env.MAKEFUN_OUTPUT_DIR || join(ROOT, "out");
 const OUT_FILE = join(OUT_DIR, "index.html");
 
 const GAME_HTML = `<!DOCTYPE html>
